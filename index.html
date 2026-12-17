@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedLearn | Medicines and what they treat</title>
+<meta name="description" content="A study app for pharmacy assistants and students: common medicines, what they treat, typical doses, warnings and counselling points, plus a quiz.">
+<meta name="theme-color" content="#101B2D">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="#" onclick="showView('learn');return false;">
+      <span class="logo-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </span>
+      <span>
+        <span class="logo-name">MedLearn</span>
+        <span class="logo-sub">Medicines and what they treat</span>
+      </span>
+    </a>
+    <nav class="tabs">
+      <button class="tab active" data-view="learn">Learn</button>
+      <button class="tab" data-view="quiz">Quiz</button>
+      <button class="tab" data-view="about">About</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ LEARN ============ -->
+  <section id="view-learn" class="view active">
+    <div class="hero">
+      <div class="wrap">
+        <div class="hero-row">
+          <div>
+            <p class="eyebrow">Study library</p>
+            <h1 class="serif">Know the medicine,<br>not just the box</h1>
+            <p class="lede">Thirty common medicines, what each one treats, the usual adult dose, the warnings that matter and what to say at the counter.</p>
+          </div>
+          <div class="progress-card">
+            <p class="small">Your progress</p>
+            <p class="big"><span id="studied-count">0</span><span class="of">/ <span id="total-count">0</span></span></p>
+            <p class="small">medicines studied</p>
+            <div class="bar"><div id="progress-bar"></div></div>
+            <button class="linkish" onclick="resetProgress()">Reset progress</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="controls">
+        <label class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+          <input id="search" type="search" placeholder="Search a medicine, brand or condition" autocomplete="off">
+        </label>
+        <div id="cats" class="cats"></div>
+      </div>
+
+      <p id="result-note" class="result-note"></p>
+      <div id="cards" class="cards"></div>
+      <p id="empty" class="empty" hidden>Nothing matches that search. Try a condition like "malaria" or a brand like "Panadol".</p>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="view-quiz" class="view">
+    <div class="wrap narrow">
+      <p class="eyebrow">Test yourself</p>
+      <h1 class="serif">Ten questions</h1>
+      <p class="lede">Pulled at random from the library. Answer, then read why.</p>
+
+      <div id="quiz-start" class="quiz-start">
+        <button class="btn" onclick="startQuiz()">Start the quiz</button>
+      </div>
+
+      <div id="quiz-body" hidden>
+        <div class="quiz-top">
+          <span id="q-count" class="small"></span>
+          <span id="q-score" class="small"></span>
+        </div>
+        <div class="bar"><div id="quiz-bar"></div></div>
+        <h2 id="q-text" class="question"></h2>
+        <div id="q-options" class="options"></div>
+        <div id="q-feedback" class="feedback" hidden></div>
+        <button id="q-next" class="btn" hidden onclick="nextQuestion()">Next</button>
+      </div>
+
+      <div id="quiz-end" class="quiz-end" hidden>
+        <p class="score-big" id="end-score"></p>
+        <p class="lede" id="end-note"></p>
+        <button class="btn" onclick="startQuiz()">Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="view-about" class="view">
+    <div class="wrap narrow">
+      <p class="eyebrow">About this app</p>
+      <h1 class="serif">Built for learning,<br>not for prescribing</h1>
+      <div class="panel">
+        <p>MedLearn is a study aid for pharmacy assistants, dispensers and students. Every card answers the same four questions: what does it treat, how does it work, what is the usual adult dose, and what must you warn the patient about.</p>
+        <p>Nothing here replaces the prescriber, the product label or your training. Doses shown are typical adult doses for study. Children, pregnancy, kidney and liver disease all change the answer.</p>
+        <p>Always check: the patient's other medicines, allergies, pregnancy, and whether the medicine needs a test first, as malaria treatment does.</p>
+      </div>
+      <div class="panel">
+        <h3>How to use it</h3>
+        <ol class="steps-list">
+          <li>Pick a category, or search a condition such as "diarrhoea" or "blood pressure".</li>
+          <li>Open a card and read all four sections, including the counselling line.</li>
+          <li>Mark it studied so your progress bar moves.</li>
+          <li>Take the quiz. Anything you miss, open the card again the same day.</li>
+        </ol>
+      </div>
+      <p class="disclaimer">Educational content only. Not medical advice. If a patient is seriously unwell, refer them.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ MODAL ============ -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>MedLearn, a study aid. Educational use only.</p>
+    <p id="foot-count" class="small"></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
