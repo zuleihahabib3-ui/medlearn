@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MedLearn Book</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  body{
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    color:#101B2D; margin:0; line-height:1.5; font-size:10.6pt;
+  }
+  h1,h2,h3{ font-family: Georgia, "Times New Roman", serif; font-weight:400; letter-spacing:-.3px; margin:0; }
+  .serif{ font-family: Georgia, serif; }
+
+  /* cover */
+  .cover{
+    height: 265mm; display:flex; flex-direction:column; justify-content:space-between;
+    background: linear-gradient(160deg,#101B2D 0%, #17324F 60%, #1B4468 100%);
+    color:#fff; padding:22mm 18mm; margin:-14mm -13mm 0 -13mm; page-break-after: always;
+  }
+  .cover .mark{
+    width:22mm;height:22mm;border-radius:6mm;background:rgba(255,255,255,.12);
+    display:flex;align-items:center;justify-content:center;font-size:13mm;color:#E4CE9A;
+    border:1px solid rgba(228,206,154,.45);
+  }
+  .cover h1{ font-size:34pt; line-height:1.05; margin-top:8mm; }
+  .cover .sub{ font-size:12pt; color:#CFE0F0; margin-top:6mm; max-width:120mm; line-height:1.6; }
+  .cover .foot{ font-size:9pt; color:#9FB6CC; letter-spacing:.14em; text-transform:uppercase; }
+  .cover .gold{ color:#E4CE9A; }
+
+  /* intro */
+  .intro{ page-break-after: always; }
+  .intro h2{ font-size:20pt; margin-bottom:4mm; }
+  .intro p{ margin:0 0 3.5mm; }
+  .box{ background:#F3F1EA; border-radius:3mm; padding:5mm; margin:4mm 0; }
+  .box h3{ font-size:12pt; margin-bottom:2mm; }
+  .warnbox{ background:#FBEDEA; color:#7A2A17; }
+  .eyebrow{ font-size:7.6pt; letter-spacing:.22em; text-transform:uppercase; color:#B08D3F; font-weight:700; margin-bottom:2mm; }
+
+  /* medicine entries */
+  .med{
+    border:1px solid #E3E0D6; border-radius:3mm; padding:5mm 5.5mm;
+    margin-bottom:5mm; page-break-inside: avoid; break-inside: avoid;
+  }
+  .med-head{ display:flex; justify-content:space-between; align-items:baseline; gap:6mm; }
+  .med h2{ font-size:15pt; }
+  .med .brand{ font-size:8.6pt; color:#5D6A7C; }
+  .tag{ font-size:7.2pt; letter-spacing:.1em; text-transform:uppercase; color:#0E7C7B; font-weight:700; white-space:nowrap; }
+  .row{ margin-top:3mm; }
+  .row .label{ font-size:7.4pt; letter-spacing:.16em; text-transform:uppercase; color:#B08D3F; font-weight:700; margin-bottom:1mm; }
+  .row p{ margin:0; font-size:10pt; }
+  .pills{ display:flex; flex-wrap:wrap; gap:1.6mm; list-style:none; padding:0; margin:0; }
+  .pills li{ font-size:8.6pt; background:#EAF6F5; color:#0B6463; padding:1.2mm 2.6mm; border-radius:10mm; }
+  .warn{ list-style:none; padding:0; margin:0; }
+  .warn li{ font-size:9.6pt; padding-left:4.5mm; position:relative; margin-bottom:1mm; }
+  .warn li:before{ content:"!"; position:absolute; left:0; top:.2mm; width:3.2mm;height:3.2mm;border-radius:50%;
+    background:#FBEAE7; color:#B4442E; font-size:6.6pt; font-weight:800; text-align:center; line-height:3.2mm; }
+  .counsel{ background:#F7F4EA; border-radius:2.4mm; padding:3mm 3.6mm; margin-top:3mm; }
+  .counsel p{ color:#4A3E22; font-size:9.6pt; margin:0; }
+  .dose{ background:#F3F1EA; border-radius:2mm; padding:2.4mm 3mm; font-size:9.8pt; }
+
+  .pagebreak{ page-break-before: always; }
+  .small{ font-size:8.4pt; color:#5D6A7C; }
+  .footer-note{ margin-top:6mm; font-size:8.2pt; color:#5D6A7C; text-align:center; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <div class="mark">+</div>
+    <h1>MedLearn<br>Book</h1>
+    <p class="sub">Thirty common medicines, what each one treats, how it works, the usual adult dose, the warnings that matter, and what to say at the counter.</p>
+  </div>
+  <div>
+    <p class="foot">Study aid &nbsp;&middot;&nbsp; <span class="gold">Not medical advice</span></p>
+  </div>
+</div>
+
+<div class="intro">
+  <p class="eyebrow">How to use this book</p>
+  <h2>Read one medicine a day</h2>
+  <p>Each page follows the same five parts, so you always know where to look: what it treats, how it works, the dose, the warnings, and the counselling line.</p>
+  <div class="box">
+    <h3>The four questions to ask before you hand anything over</h3>
+    <p>1. What else is the patient taking?<br>
+       2. Any allergy to this medicine?<br>
+       3. Pregnant or breastfeeding?<br>
+       4. Does this need a test first, as malaria treatment does?</p>
+  </div>
+  <div class="box warnbox">
+    <h3>Before you use any of it</h3>
+    <p>Doses here are typical adult doses for study. Children, pregnancy, kidney disease and liver disease all change the answer. Follow the prescriber and the product label, and refer anyone seriously unwell.</p>
+  </div>
+  <p class="small">Prepared for Zuleiha Habib. 30 medicines across 11 groups.</p>
+</div>
+
+<div id="entries"></div>
+
+<p class="footer-note">MedLearn Book &nbsp;&middot;&nbsp; Educational use only. Not a prescription.</p>
+
+<script src="data.js"></script>
+<script>
+  const groups = {};
+  MEDICINES.forEach(m => { (groups[m.cat] = groups[m.cat] || []).push(m); });
+
+  let html = "";
+  Object.keys(groups).forEach(cat => {
+    html += `<div class="pagebreak"></div>
+      <p class="eyebrow">Group</p>
+      <h2 style="font-size:20pt;margin-bottom:5mm">${cat}</h2>`;
+    groups[cat].forEach(m => {
+      html += `
+      <div class="med">
+        <div class="med-head">
+          <div>
+            <h2>${m.name}</h2>
+            <p class="brand">Sold as ${m.brand}</p>
+          </div>
+          <span class="tag">${m.cat}</span>
+        </div>
+
+        <div class="row">
+          <p class="label">What it treats</p>
+          <ul class="pills">${m.treats.map(t => `<li>${t}</li>`).join("")}</ul>
+        </div>
+
+        <div class="row">
+          <p class="label">How it works</p>
+          <p>${m.how}</p>
+        </div>
+
+        <div class="row">
+          <p class="label">Typical adult dose</p>
+          <p class="dose">${m.dose}</p>
+        </div>
+
+        <div class="row">
+          <p class="label">Important warnings</p>
+          <ul class="warn">${m.warn.map(w => `<li>${w}</li>`).join("")}</ul>
+        </div>
+
+        <div class="row">
+          <p class="label">Common side effects</p>
+          <p>${m.side.join(", ")}.</p>
+        </div>
+
+        <div class="counsel">
+          <p class="label">What to say at the counter</p>
+          <p>${m.counsel}</p>
+        </div>
+      </div>`;
+    });
+  });
+  document.getElementById("entries").innerHTML = html;
+</script>
+</body>
+</html>

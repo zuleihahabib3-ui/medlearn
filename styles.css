@@ -163,3 +163,8 @@ h1{font-size:clamp(27px,4.4vw,42px);line-height:1.1}
   .modal{align-items:center;padding:24px}
   .modal-card{border-radius:22px;max-height:86vh}
 }
+
+
+/* install button */
+.tab.install{background:var(--gold);color:#1A1408}
+.tab.install:hover{background:#C9A452;color:#1A1408}

@@ -6,6 +6,12 @@
 <title>MedLearn | Medicines and what they treat</title>
 <meta name="description" content="A study app for pharmacy assistants and students: common medicines, what they treat, typical doses, warnings and counselling points, plus a quiz.">
 <meta name="theme-color" content="#101B2D">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MedLearn">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,6 +31,7 @@
       <button class="tab active" data-view="learn">Learn</button>
       <button class="tab" data-view="quiz">Quiz</button>
       <button class="tab" data-view="about">About</button>
+      <button class="tab install" id="install-btn" hidden>Install</button>
     </nav>
   </div>
 </header>

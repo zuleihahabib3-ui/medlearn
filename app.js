@@ -248,3 +248,33 @@ document.getElementById("search").addEventListener("input", e => {
 renderCats();
 renderCards();
 renderProgress();
+
+
+/* ---------- installable app ---------- */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
+let installEvent = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  installEvent = e;
+  const btn = document.getElementById("install-btn");
+  if (btn) btn.hidden = false;
+});
+
+document.addEventListener("click", e => {
+  if (e.target && e.target.id === "install-btn" && installEvent) {
+    installEvent.prompt();
+    installEvent = null;
+    e.target.hidden = true;
+  }
+});
+
+/* open a tab directly, e.g. index.html?view=quiz from a shortcut */
+(function () {
+  const v = new URLSearchParams(location.search).get("view");
+  if (v && document.getElementById("view-" + v)) showView(v);
+})();
