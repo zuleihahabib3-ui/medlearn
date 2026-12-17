@@ -1,5 +1,5 @@
 /* MedLearn service worker: offline first for the app shell */
-const CACHE = "medlearn-v1";
+const CACHE = "medlearn-v2";
 const ASSETS = [
   "./",
   "./index.html",

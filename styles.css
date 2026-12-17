@@ -168,3 +168,45 @@ h1{font-size:clamp(27px,4.4vw,42px);line-height:1.1}
 /* install button */
 .tab.install{background:var(--gold);color:#1A1408}
 .tab.install:hover{background:#C9A452;color:#1A1408}
+
+
+/* readability pass: bigger type, one card per row on phones */
+.textsize{display:flex;gap:6px;margin-left:auto}
+.textsize button{
+  font-size:12.5px;font-weight:750;padding:7px 11px;border-radius:9px;
+  border:1px solid var(--line);background:var(--white);color:var(--ink-3);
+}
+.textsize button:active{background:var(--paper-2)}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  .lede{font-size:15px;line-height:1.8}
+  .cards{grid-template-columns:1fr;gap:14px}
+  .card{padding:20px 18px}
+  .card h3{font-size:19px;line-height:1.3}
+  .card .brand{font-size:13px}
+  .treats{font-size:14.5px;line-height:1.65;margin-top:10px}
+  .cat-tag{font-size:10.5px}
+  .open-hint{font-size:13px;margin-top:14px}
+  .cat{font-size:13.5px;padding:10px 16px}
+  .search input{font-size:16px}
+  .search{padding:14px 15px}
+  .progress-card .big{font-size:34px}
+  .progress-card .small{font-size:13px}
+  .result-note{font-size:13.5px}
+  .modal-title{font-size:27px}
+  .sec h4{font-size:12px}
+  .sec p{font-size:16px;line-height:1.8}
+  .sec .dose{font-size:15.5px;line-height:1.7}
+  .pills li{font-size:14px;padding:8px 13px}
+  .warn li{font-size:15.5px;line-height:1.7;padding-left:24px}
+  .warn li::before{width:18px;height:18px;font-size:11px}
+  .question{font-size:21px;line-height:1.4}
+  .option{font-size:16px;padding:17px 16px}
+  .feedback{font-size:15px}
+  .btn{font-size:15px;padding:15px 26px}
+  .tab{font-size:13.5px}
+  .logo-name{font-size:17px}
+  .logo-sub{font-size:10px}
+  .eyebrow{font-size:11px}
+}

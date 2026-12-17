@@ -278,3 +278,24 @@ document.addEventListener("click", e => {
   const v = new URLSearchParams(location.search).get("view");
   if (v && document.getElementById("view-" + v)) showView(v);
 })();
+
+
+/* ---------- text size control ---------- */
+const ZOOM_KEY = "medlearn.zoom";
+const ZOOM_STEPS = [1, 1.15, 1.3, 1.5];
+let zoomIndex = Number(localStorage.getItem(ZOOM_KEY) || 0);
+
+function applyZoom(){
+  if (!ZOOM_STEPS[zoomIndex]) zoomIndex = 0;
+  document.documentElement.style.zoom = ZOOM_STEPS[zoomIndex];
+  localStorage.setItem(ZOOM_KEY, String(zoomIndex));
+}
+document.addEventListener("click", e => {
+  if (e.target.id === "zoom-in"){
+    zoomIndex = Math.min(zoomIndex + 1, ZOOM_STEPS.length - 1); applyZoom();
+  }
+  if (e.target.id === "zoom-out"){
+    zoomIndex = Math.max(zoomIndex - 1, 0); applyZoom();
+  }
+});
+applyZoom();
